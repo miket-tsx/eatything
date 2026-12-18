@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "eatything",
+  "version": "${version}",
+  "name": "Eatything",
+  "description": "Eat the world. Keep what makes it tick.",
+  "authors": ["zairetsu"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.eatything.Eatything"],
+    "client": ["dev.eatything.client.EatythingClient"]
+  },
+  "mixins": ["eatything.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.10",
+    "minecraft": "~${minecraft_version}",
+    "java": ">=${java_version}",
+    "fabric-api": "*"
+  }
+}

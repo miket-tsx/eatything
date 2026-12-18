@@ -1,0 +1,63 @@
+buildscript {
+    repositories {
+        maven { url = 'https://maven.fabricmc.net/' }
+        gradlePluginPortal()
+        mavenCentral()
+    }
+    dependencies {
+        classpath "net.fabricmc:fabric-loom:${loom_version}"
+    }
+}
+
+// 26.x dropped obfuscation, so it uses the plain Loom plugin; older versions remap.
+def loomPluginId = minecraft_version.startsWith('26.') ? 'net.fabricmc.fabric-loom' : 'net.fabricmc.fabric-loom-remap'
+apply plugin: loomPluginId
+apply plugin: 'maven-publish'
+
+group = 'dev.eatything'
+version = "${mod_version}+${minecraft_version}"
+
+base {
+    archivesName = 'eatything'
+}
+
+repositories {
+    mavenCentral()
+}
+
+loom {
+    // Fabric API's module javadocs don't remap cleanly under Mojang mappings on 1.21.11.
+    enableModProvidedJavadoc = false
+    splitEnvironmentSourceSets()
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    if (!minecraft_version.startsWith('26.')) {
+        mappings loom.officialMojangMappings()
+        modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+        modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+    } else {
+        implementation "net.fabricmc:fabric-loader:${loader_version}"
+        implementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+    }
+}
+
+def javaRelease = minecraft_version.startsWith('26.') ? 25 : 21
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') {
+        expand 'version': project.version, 'java_version': javaRelease, 'minecraft_version': minecraft_version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = javaRelease
+}
+
+java {
+    sourceCompatibility = JavaVersion.toVersion(javaRelease)
+    targetCompatibility = JavaVersion.toVersion(javaRelease)
+    withSourcesJar()
+}
+

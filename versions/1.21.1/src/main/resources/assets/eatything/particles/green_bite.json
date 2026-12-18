@@ -1,0 +1,10 @@
+{
+  "particle": [
+    {
+      "identifier": "eatything:green_bite",
+      "textures": [
+        "eatything:green_bite"
+      ]
+    }
+  ]
+}

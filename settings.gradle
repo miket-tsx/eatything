@@ -1,0 +1,14 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        maven { url = 'https://maven.fabricmc.net/' }
+        mavenCentral()
+    }
+}
+
+rootProject.name = 'eatything'
+
+include '1.21.1', '1.21.11', '26.4'
+['1.21.1', '1.21.11', '26.4'].each { v ->
+    project(":${v}").projectDir = file("versions/${v}")
+}
